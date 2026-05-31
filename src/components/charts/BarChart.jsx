@@ -1,10 +1,6 @@
 import { MONTHS, CURRENT_DATE } from "../../constants/data";
+import "../../style/BarChart.css";
 
-/**
- * BarChart – 6-month spending bar chart.
- * Props:
- *   transactions – full transaction array
- */
 export default function BarChart({ transactions = [] }) {
   const now = new Date(CURRENT_DATE);
 
@@ -28,48 +24,26 @@ export default function BarChart({ transactions = [] }) {
   const max = Math.max(...bars.map((b) => b.spent), 1);
 
   return (
-    <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 100 }}>
+    <div className="bar-chart">
       {bars.map((b, i) => {
-        const isCurrent =
-          b.month === now.getMonth() && b.year === now.getFullYear();
+        const isCurrent = b.month === now.getMonth() && b.year === now.getFullYear();
 
         return (
-          <div
-            key={i}
-            style={{
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 5,
-              height: "100%",
-            }}
-          >
-            <div style={{ flex: 1, width: "100%", display: "flex", alignItems: "flex-end" }}>
+          <div key={i} className="bar-chart__column">
+
+            <div className="bar-chart__bar-wrap">
+              {/* height is dynamic (% of max) so kept as inline */}
               <div
+                className={`bar-chart__bar ${isCurrent ? "bar-chart__bar--current" : ""}`}
+                style={{ height: `${Math.max((b.spent / max) * 100, 5)}%` }}
                 title={`$${b.spent.toFixed(0)}`}
-                style={{
-                  width: "100%",
-                  height: `${Math.max((b.spent / max) * 100, 5)}%`,
-                  background: isCurrent
-                    ? "linear-gradient(180deg,#FF6B6B,#FF8E53)"
-                    : "rgba(255,255,255,0.08)",
-                  borderRadius: "5px 5px 2px 2px",
-                  transition: "height 0.5s ease",
-                  border: isCurrent ? "1px solid rgba(255,107,107,0.4)" : "none",
-                  cursor: "pointer",
-                }}
               />
             </div>
-            <div
-              style={{
-                fontSize: 10,
-                color: isCurrent ? "#FF6B6B" : "#444",
-                fontFamily: "monospace",
-              }}
-            >
+
+            <div className={`bar-chart__label ${isCurrent ? "bar-chart__label--current" : ""}`}>
               {b.label}
             </div>
+
           </div>
         );
       })}

@@ -1,0 +1,237 @@
+/* ─── Overview Page ───────────────────────────────────────────────── */
+
+/* ── Stat Cards Grid ── */
+.overview__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  border-radius: 13px;
+  padding: 16px 18px;
+  /* background and border set inline (dynamic per-card color) */
+}
+
+.stat-card__label {
+  font-size: 10px;
+  color: #444;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.stat-card__value {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: monospace;
+  letter-spacing: -0.5px;
+  /* color set inline (dynamic per-card color) */
+}
+
+/* ── Budget Bar ── */
+.budget-bar {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 13px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.budget-bar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.budget-bar__title {
+  font-size: 11px;
+  color: #555;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.budget-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.budget-bar__amount {
+  font-family: monospace;
+  font-size: 12px;
+  /* color set inline (dynamic: green/yellow/red) */
+}
+
+.budget-bar__edit-btn {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #1e1e1e;
+  color: #555;
+  font-size: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s;
+}
+.budget-bar__edit-btn:hover { color: #aaa; }
+
+.budget-bar__input {
+  width: 80px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #111;
+  border: 1px solid #333;
+  color: #fff;
+  font-size: 12px;
+  font-family: monospace;
+  outline: none;
+}
+
+.budget-bar__save-btn {
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #34D399;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.2s;
+}
+.budget-bar__save-btn:hover { opacity: 0.75; }
+
+.budget-bar__track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.budget-bar__fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.7s ease;
+  /* width and background set inline (dynamic percentage + color) */
+}
+
+.budget-bar__status {
+  font-size: 11px;
+  color: #444;
+  margin-top: 5px;
+}
+
+/* ── Charts Row ── */
+.overview__charts {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.chart-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.chart-card__title {
+  font-size: 10px;
+  color: #444;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.chart-card__title span {
+  color: #FF6B6B;
+}
+
+/* Donut + legend side by side */
+.donut-wrap {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.donut-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.donut-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.donut-legend__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  /* background set inline (dynamic per-category color) */
+}
+
+.donut-legend__label {
+  flex: 1;
+  font-size: 11px;
+  color: #777;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.donut-legend__amount {
+  font-size: 11px;
+  color: #bbb;
+  font-family: monospace;
+}
+
+/* ── Recent Transactions ── */
+.recent-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.recent-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.recent-card__title {
+  font-size: 10px;
+  color: #444;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.recent-card__see-all {
+  background: none;
+  border: none;
+  color: #FF6B6B;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: monospace;
+  transition: opacity 0.2s;
+}
+.recent-card__see-all:hover { opacity: 0.7; }
+
+.recent-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}

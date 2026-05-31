@@ -1,0 +1,56 @@
+/* ─── Transactions Page ───────────────────────────────────────────── */
+
+/* ── Filter Pills Row ── */
+.transactions__filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+/* Hide scrollbar on filter row */
+.transactions__filters::-webkit-scrollbar { display: none; }
+.transactions__filters { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Base filter button */
+.filter-btn {
+  padding: 5px 13px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: inherit;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.04);
+  color: #555;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* "All" button active state */
+.filter-btn--active-all {
+  background: rgba(255, 107, 107, 0.15);
+  color: #FF6B6B;
+  border-color: rgba(255, 107, 107, 0.3);
+}
+
+/* Category buttons — active styles applied via inline (dynamic color per category) */
+.filter-btn:not(.filter-btn--active-all):hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #aaa;
+}
+
+/* ── Transaction List ── */
+.transactions__list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* ── Empty State ── */
+.transactions__empty {
+  text-align: center;
+  padding: 40px;
+  color: #333;
+  font-size: 13px;
+}

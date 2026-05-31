@@ -1,0 +1,78 @@
+/* ─── Transaction Row ─────────────────────────────────────────────── */
+.tx-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.15s;
+}
+
+.tx-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ── Category Icon ── */
+.tx-row__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  /* background and border set dynamically via inline style (per-category color) */
+}
+
+/* ── Description + Meta ── */
+.tx-row__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-row__description {
+  font-size: 13px;
+  font-weight: 500;
+  color: #dde4ee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-row__meta {
+  font-size: 11px;
+  color: #444;
+  font-family: monospace;
+  margin-top: 2px;
+}
+
+/* ── Amount ── */
+.tx-row__amount {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: monospace;
+  flex-shrink: 0;
+}
+
+.tx-row__amount--income  { color: #34D399; }
+.tx-row__amount--expense { color: #FF6B6B; }
+
+/* ── Delete Button ── */
+.tx-row__delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2a2a3a;
+  font-size: 18px;
+  padding: 0 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.tx-row__delete:hover {
+  color: #FF6B6B;
+}

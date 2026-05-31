@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CATEGORIES, CURRENT_DATE } from "../../constants/data";
+import "../../style/AddTransactionForm.css";
 
 const DEFAULT_FORM = {
   description: "",
@@ -9,12 +10,6 @@ const DEFAULT_FORM = {
   type: "expense",
 };
 
-/**
- * AddTransactionForm
- * Props:
- *   onAdd  – (formData) => void
- *   onClose – () => void
- */
 export default function AddTransactionForm({ onAdd, onClose }) {
   const [form, setForm] = useState(DEFAULT_FORM);
 
@@ -30,19 +25,10 @@ export default function AddTransactionForm({ onAdd, onClose }) {
   }
 
   return (
-    <div
-      style={{
-        background: "rgba(255,255,255,0.025)",
-        border: "1px solid rgba(255,107,107,0.18)",
-        borderRadius: 14,
-        padding: 18,
-        marginBottom: 20,
-      }}
-    >
+    <div className="add-form">
+
       {/* Input grid */}
-      <div
-        style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9, marginBottom: 9 }}
-      >
+      <div className="add-form__grid">
         <input
           className="fi"
           placeholder="Description"
@@ -77,46 +63,27 @@ export default function AddTransactionForm({ onAdd, onClose }) {
       </div>
 
       {/* Type toggle + submit */}
-      <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
+      <div className="add-form__footer">
         {["expense", "income"].map((t) => (
           <button
             key={t}
             onClick={() => set("type", t)}
-            style={{
-              padding: "6px 13px",
-              borderRadius: 7,
-              border: "1px solid",
-              cursor: "pointer",
-              fontSize: 12,
-              fontWeight: 600,
-              background:
-                form.type === t
-                  ? t === "expense"
-                    ? "rgba(255,107,107,0.15)"
-                    : "rgba(52,211,153,0.15)"
-                  : "rgba(255,255,255,0.04)",
-              color:
-                form.type === t
-                  ? t === "expense"
-                    ? "#FF6B6B"
-                    : "#34D399"
-                  : "#555",
-              borderColor:
-                form.type === t
-                  ? t === "expense"
-                    ? "rgba(255,107,107,0.4)"
-                    : "rgba(52,211,153,0.4)"
-                  : "transparent",
-            }}
+            className={`add-form__type-btn ${
+              form.type === t ? `add-form__type-btn--${t}` : ""
+            }`}
           >
             {t === "expense" ? "− Expense" : "+ Income"}
           </button>
         ))}
 
-        <button className="ab" onClick={handleSubmit} style={{ marginLeft: "auto" }}>
+        <button
+          className="btn-primary add-form__save-btn"
+          onClick={handleSubmit}
+        >
           Save
         </button>
       </div>
+
     </div>
   );
 }
