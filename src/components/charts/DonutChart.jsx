@@ -2,21 +2,21 @@ import { useState } from "react";
 import "../../style/DonutChart.css";
 
 export default function DonutChart({ data = [], total = 0 }) {
-  const size   = 190;
-  const cx     = size / 2;
-  const cy     = size / 2;
-  const r      = 70;
-  const inner  = 44;
+  const size  = 190;
+  const cx    = size / 2;
+  const cy    = size / 2;
+  const r     = 70;
+  const inner = 44;
   const [hovered, setHovered] = useState(null);
 
-  let cumAngle = -Math.PI / 2;
-
-  const slices = data.map((d) => {
-    const pct   = total > 0 ? d.amount / total : 0;
-    const start = cumAngle;
-    cumAngle   += pct * 2 * Math.PI;
-    return { ...d, pct, start, end: cumAngle };
-  });
+  // Build slices without mutating a variable across renders
+  const slices = data.reduce((acc, d) => {
+    const prevAngle = acc.length > 0 ? acc[acc.length - 1].end : -Math.PI / 2;
+    const pct       = total > 0 ? d.amount / total : 0;
+    const start     = prevAngle;
+    const end       = prevAngle + pct * 2 * Math.PI;
+    return [...acc, { ...d, pct, start, end }];
+  }, []);
 
   function arcPath(start, end, radius) {
     const x1    = cx + radius * Math.cos(start);
@@ -50,7 +50,6 @@ export default function DonutChart({ data = [], total = 0 }) {
         </path>
       ))}
 
-      {/* Centre labels — x/y/textAnchor are SVG layout attrs, not style */}
       <text x={cx} y={cy - 9}  textAnchor="middle" className="donut-chart__label-title">SPENT</text>
       <text x={cx} y={cy + 13} textAnchor="middle" className="donut-chart__label-amount">
         ${total.toFixed(0)}
