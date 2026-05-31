@@ -1,0 +1,28 @@
+/* ─── Donut Chart ─────────────────────────────────────────────────── */
+
+/* ── SVG wrapper ── */
+.donut-chart {
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.4));
+  overflow: visible;
+}
+
+/* ── Each slice path ── */
+.donut-chart__slice {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* ── Centre text: "SPENT" label ── */
+.donut-chart__label-title {
+  font-size: 10px;
+  font-family: monospace;
+  fill: #555;
+}
+
+/* ── Centre text: dollar amount ── */
+.donut-chart__label-amount {
+  font-size: 19px;
+  font-weight: 700;
+  font-family: monospace;
+  fill: #e2e8f0;
+}
